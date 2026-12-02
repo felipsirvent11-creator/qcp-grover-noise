@@ -514,3 +514,7 @@ Del repositorio se mantienen, porque la versión de Adrián no decía nada en co
 - Pasar el código de `qcp/*.py` a las celdas 8–22, quitar `%autoreload` y borrar el paquete `qcp/`.
 - Renombrar en el notebook las funciones y columnas según el §6.
 - Actualizar `README.md`, que todavía describe `qcp/` y habla de dos autores.
+
+## Sincronización de la memoria
+
+Cada vez que modifiques este `CLAUDE.md`, haz de inmediato `git pull`, `git commit` con el mensaje `Actualiza CLAUDE.md: <resumen>` y `git push`.
