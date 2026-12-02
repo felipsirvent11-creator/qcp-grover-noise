@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.ipynb filter=nbstrip
+*.pdf binary
+*.png binary
+*.qpy binary
