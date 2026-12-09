@@ -1,9 +1,9 @@
 # Guía para Claude: proyecto QC&P «Grover bajo ruido» (`QCP_project.ipynb`)
 
-> **Para quién es este documento.** Para el Claude (Claude Code u otro asistente) que va a trabajar en este proyecto junto a uno de los cinco autores. Explica qué hace el notebook, en qué estado está, qué contrato tiene cada función, cómo se conectan los experimentos, qué decisiones ya están tomadas y en qué puntos es fácil equivocarse.
+> **Para quién es este documento.** Para el Claude (Claude Code u otro asistente) que va a trabajar en este proyecto junto a uno de los cuatro autores. Explica qué hace el notebook, en qué estado está, qué contrato tiene cada función, cómo se conectan los experimentos, qué decisiones ya están tomadas y en qué puntos es fácil equivocarse.
 > Léelo entero antes de tocar el notebook. Este archivo es el `CLAUDE.md` del repositorio, así que Claude Code lo carga automáticamente en cada sesión.
 
-> **Versión fusionada (2 de diciembre de 2026).** Une el `CLAUDE.md` del repositorio con el `CLAUDE.md` de planificación de Adrián. Las contradicciones se han resuelto así (decisión de Adrián, 2 de diciembre): **todo el código va en el `.ipynb`**, el grupo es de **cinco autores** y los **nombres y firmas de las funciones son los de la versión de Adrián** (§6). Lo que queda pendiente está en el §14.
+> **Versión fusionada (2 de diciembre de 2026).** Une el `CLAUDE.md` del repositorio con el `CLAUDE.md` de planificación de Adrián. Las contradicciones se han resuelto así (decisión de Adrián, 2 de diciembre): **todo el código va en el `.ipynb`**, el grupo es de **cuatro autores** y los **nombres y firmas de las funciones son los de la versión de Adrián** (§6). Lo que queda pendiente está en el §14.
 
 > **Estructura del código.** Todo el código vive en el notebook: **no hay módulos `.py` aparte**. El repositorio tiene ahora mismo un paquete `qcp/` con la Parte I; hay que volver a pasar ese código a las celdas 8–22 y renombrar las funciones según el §6 (ver §14).
 
@@ -485,11 +485,11 @@ Todas las numeradas tienen DOI en la celda 65. Si cambia la función de síntesi
 
 ---
 
-## 13. Trabajo en grupo (cinco autores)
+## 13. Trabajo en grupo (cuatro autores)
 
 - El proyecto está en un repositorio git en GitHub. Las instrucciones de instalación están en `README.md`; después de clonar hay que ejecutar `python tools/setup_git.py` una vez.
-- Ese script activa un filtro de git (`tools/strip_notebook_outputs.py`) que **quita las salidas del notebook al hacer commit**: el repositorio solo guarda código y texto, y la copia local conserva las salidas. Con cinco personas en un único `.ipynb` esto es imprescindible.
-- **Un único notebook entre cinco** se fusiona mal. Para evitar conflictos:
+- Ese script activa un filtro de git (`tools/strip_notebook_outputs.py`) que **quita las salidas del notebook al hacer commit**: el repositorio solo guarda código y texto, y la copia local conserva las salidas. Con cuatro personas en un único `.ipynb` esto es imprescindible.
+- **Un único notebook entre cuatro** se fusiona mal. Para evitar conflictos:
   - Cada autor es dueño de bloques concretos (por ejemplo, uno por persona: L1–L2, L3–L4, L5–L6, L7–L8 + Parte III, y los experimentos repartidos). Nadie edita celdas de otro sin avisar.
   - Una rama por tarea (`git switch -c e3-depol`) y Pull Request a `main`; fusionad a menudo.
   - Instalad `nbdime` (`nbdime config-git --enable`) para ver y resolver diferencias de notebooks celda a celda.
@@ -503,7 +503,7 @@ Todas las numeradas tienen DOI en la celda 65. Si cambia la función de síntesi
 
 Decididas por Adrián al fusionar las dos versiones:
 1. **Todo el código va en el `.ipynb`.** No hay módulos `.py` aparte.
-2. **Cinco autores** (§13).
+2. **Cuatro autores** (§13).
 3. **Nombres y firmas de las funciones: los de la versión de Adrián** (§6). Con ello cambian también el esquema de columnas (`mcz`, `cx`, `swaps`, `backend`), las descomposiciones (se añade `approx`) y la infraestructura de L8 (`Spec`, `cached`, `expand_grid`, `sweep`).
 4. **No se admiten preprints** (regla 5).
 5. **Notación:** $k^\ast$ en el notebook.
