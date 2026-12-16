@@ -13,7 +13,7 @@
 
 ## 0. Resumen rápido
 
-- **Título** *(de la versión de Adrián)*: *Beyond √N: How Topology, Oracle Decomposition and Error Mitigation Shift the Optimal Number of Grover Iterations — from Noisy Simulation to IBM Quantum Hardware*.
+- **Título** (una pregunta, que es la que el trabajo responde): *How many Grover iterations should we run on noisy quantum hardware?* Subtítulo: *How topology, oracle decomposition and error mitigation shift the optimum, from noisy simulation to IBM Quantum hardware*. Respuesta corta: una iteración menos que en el caso ideal ($k^\ast=k_\text{ideal}-1$ en `ibm_fez` para n=4 y 5), lo que ahorra un 33–39 % de consultas al oráculo.
 - **Qué es.** El proyecto final de la asignatura *Quantum Computing and Programming* (QC&P) del Máster en Información Cuántica, curso 2026–27. El tema es la optimización del algoritmo de Grover con ruido: cuántas iteraciones conviene ejecutar de verdad cuando hay ruido, y cómo cambian ese número la topología de qubits, la descomposición de la puerta multicontrolada Z (MCZ) y la mitigación de errores. Se trabaja con simulación y con hardware real de IBM.
 - **En qué estado está (16 de diciembre de 2026).** El código está **completo**:
   - Están implementadas todas las funciones de la Parte I (L1–L8), los experimentos E1–E7 y la Parte III.
