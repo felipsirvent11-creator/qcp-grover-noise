@@ -19,13 +19,15 @@
   - Están implementadas todas las funciones de la Parte I (L1–L8), los experimentos E1–E7 y la Parte III.
   - El notebook se ejecuta de arriba abajo sin errores con `SKELETON = True` y con `SKELETON = False` (probado en `FAST_MODE`).
   - Las 5 comprobaciones previas pasan.
-  - El camino de hardware (E6 → E7 → Parte III) se ha probado con registros simulados, no con IBM real.
-  - `HARDWARE_DATA` (en el apéndice) sigue vacío: aún no se ha ejecutado nada en IBM.
-  - Siguen en `TODO`: autores, fecha, abstract, las interpretaciones de E1 a E7, la discusión, las conclusiones y la sección «Use of AI».
+  - Ejecución completa hecha (`FAST_MODE = False`, unos 16 min); las CSV están en `results/` y las figuras en `figures/`.
+  - **Piloto en `ibm_fez` hecho** (16 dic., 16 circuitos, 20 s de QPU): sus 8 registros están en `HARDWARE_DATA` (apéndice) y en `results/hardware_raw_20261216_1120.json`.
+  - El código se **simplificó** el 16 dic. (sin `MCZ` dict, sin `DeviceNoise`, sin *twirling*, sin `get_service`/`ensure_isa`): §6 describe la versión actual.
+  - Redactados con números reales: abstract, interpretaciones E1–E5, E6/E7 (solo piloto), discusión, conclusiones y «Use of AI».
+  - Siguen en `TODO`: autores y fecha.
 - **Lo que hay que hacer.**
-  1. Ejecución completa (`FAST_MODE = False`).
-  2. Hardware: primero el piloto y después la ejecución principal (§8, E6).
-  3. Interpretar y redactar con números reales.
+  1. Hardware: ejecución principal (`E6_STAGE = "main"`, ya puesto), que lancen los autores.
+  2. Actualizar E6, E7, discusión, conclusiones y abstract con los resultados principales.
+  3. Póster.
 - **Fechas y peso en la nota.**
   - Informe: entrega el **8 de enero**. Defensa: **11 de enero**.
   - Notebook: 45 % de la nota.
@@ -39,7 +41,7 @@
    - Simulación local con `qiskit`, `qiskit-aer` y los *fake backends* de `qiskit_ibm_runtime.fake_provider`.
    - Hardware real solo con el **IBM Quantum Open Plan**: unos **10 minutos de QPU cada 28 días** (`QPU_BUDGET_SECONDS = 600`).
    - No propongas nunca planes de pago (Pay-As-You-Go, Flex, Premium).
-2. **El token de IBM no se escribe nunca** en el notebook, en scripts ni en ningún archivo del proyecto. Se guarda una vez, fuera del notebook, con `QiskitRuntimeService.save_account(...)` (o en una variable de entorno), y `get_service()` lo carga.
+2. **El token de IBM no se escribe nunca** en el notebook, en scripts ni en ningún archivo del proyecto. Se guarda una vez, fuera del notebook, con `QiskitRuntimeService.save_account(...)` (o en una variable de entorno), y `QiskitRuntimeService()` lo carga.
 3. **Los humanos ejecutan las celdas de hardware.** Con `RUN_HARDWARE = False`, que es el valor por defecto, todo se lee del apéndice. No pongas `RUN_HARDWARE = True` sin que el autor lo pida explícitamente: consume cuota de QPU que no se recupera hasta el siguiente periodo de 28 días.
 4. **No instales nada** en la máquina del usuario sin preguntar.
 5. **Referencias.** Solo revistas, actas de congreso y libros revisados por pares; **no se admiten preprints** (decisión de Adrián, 2 de diciembre), y cada una verificada (con su DOI) antes de citarla. Las 15 referencias actuales ya están en formato IEEE con DOI; no inventes ninguna más. Si añades una nueva, verifica primero que existe. El objetivo es tener entre 12 y 15, con los artículos principales de los últimos 3–5 años.
@@ -148,7 +150,7 @@ Como $k_\text{ideal}$ solo va de 1 a 6 en los tamaños que se pueden ejecutar en
 - **Oráculo para un estado marcado $w$:** puertas X en los qubits donde $w$ tiene un 0, luego MCZ, luego las mismas X. Con $M$ estados marcados se repite el bloque $M$ veces, así que cuesta $M$ MCZ.
 - **Difusor:** $H^{\otimes n}X^{\otimes n}\,\text{MCZ}\,X^{\otimes n}H^{\otimes n}=-(2|s\rangle\langle s|-I)$. Introduce una fase global $-1$ que no afecta a las medidas, pero hay que tenerla en cuenta al comparar operadores. `Operator.equiv` ignora la fase global.
 - **MCZ a partir de MCX:** $\text{MCZ}=H_t\,\text{MCX}\,H_t$, con el objetivo en el qubit $n-1$ y los controles en $0..n-2$.
-- **Descomposiciones** (registro `MCZ: dict[str, Callable]`; están implementadas las tres primeras):
+- **Descomposiciones** (`mcz_circuit(n, mcz)`, con `MCZ_METHODS`; están implementadas las tres primeras):
 
 | Método | Herramienta de Qiskit | Ancillas | Ref. |
 |---|---|---|---|
@@ -174,7 +176,7 @@ Los recuentos de puertas **no se toman de los artículos: se miden** tras compil
 | 10–11 | md/code | **L3** Compilación y topologías |
 | 12–13 | md/code | **L4** Modelos de ruido |
 | 14–15 | md/code | **L5** Ejecución (exacta, con *shots*, hardware) |
-| 16–17 | md/code | **L6** Supresión y mitigación (DD, *twirling*, corrección de lectura, ZNE) |
+| 16–17 | md/code | **L6** Supresión y mitigación (DD, *twirling* explicado pero **no usado**, corrección de lectura, ZNE) |
 | 18–19 | md/code | **L7** Métricas |
 | 20–21 | md/code | **L8** Guardado y gráficas |
 | 22–23 | md/code | **Comprobaciones previas** (5 bloques de *asserts*) |
@@ -188,7 +190,7 @@ Los recuentos de puertas **no se toman de los artículos: se miden** tras compil
 | 55–59 | | **E7** Comparación modelo / simulación / hardware |
 | 60 | md | Extensiones opcionales |
 | 61–63 | md/code | **Parte III, síntesis:** tabla resumen y figura principal del póster |
-| 64 | md | Discusión, conclusiones (TODO), **referencias [1]–[15]**, «Use of AI» (TODO) |
+| 64 | md | Discusión, conclusiones, **referencias [1]–[15]**, «Use of AI» |
 | 65–66 | md/code | **Apéndice:** `HARDWARE_DATA` (resultados de hardware guardados en el propio notebook) |
 
 Cada experimento tiene siempre **cinco celdas**: pregunta → parámetros → ejecución → figura → interpretación. Respeta este patrón y **no añadas celdas** (decisión de Adrián, 16 de diciembre).
@@ -226,8 +228,8 @@ Mantén **las firmas y el orden de los argumentos**: otras celdas dependen de el
 
 | Función | Contrato |
 |---|---|
-| `MCZ: dict[str, Callable]`, `MCZ_METHODS` | Claves `"noancilla"`, `"vchain"` y `"linear"`. `MCZ[m](n)` devuelve `H(t)·MCX·H(t)`, con los controles en $0..n-2$, el objetivo en $n-1$ y las ancillas después. `approx` **no está implementada** (era opcional). |
-| `mcz_width(n, mcz)` | Número total de qubits (datos + ancillas). |
+| `MCZ_METHODS`, `mcz_circuit(n, mcz="noancilla")` | `"noancilla"`, `"vchain"` y `"linear"`. Devuelve `H(t)·MCX·H(t)`, con los controles en $0..n-2$, el objetivo en $n-1$ y las ancillas después; `mcz_circuit(n, mcz).num_qubits` da datos + ancillas. `approx` **no está implementada** (era opcional). |
+| `flip_zeros(qc, w)` | X en los qubits donde `w` tiene un 0. |
 | `oracle(n, marked, mcz)`, `diffuser(n, mcz)` | Un bloque X·MCZ·X por estado marcado / `H X MCZ X H`. |
 | `grover_circuit(n, marked, k, mcz="noancilla", measure=True)` | $H^{\otimes n}$ y luego $k$ veces (oráculo + difusor). Mide solo los datos. Guarda `metadata = {n, marked, k, mcz}`, que sobrevive a `transpile` y a `qpy`. |
 | `choose_marked(n, M, seed)` | M estados al azar, reproducibles (E1, E2, E3). |
@@ -240,7 +242,7 @@ Notas:
 
 ### L2: modelo analítico (celda 9)
 
-`grover_theta`, `p_ideal(n, M, k)`, `k_ideal(n, M)` (robusta: compara floor y ceil), `fidelity_model(k, eps, G0, G_it)`, `p_noisy_model(k, n, M, eps, G0, G_it)` (**`k` va primero**), `k_star_model(n, M, eps, G0, G_it, k_max=None) -> (k*, P_max)`, `expected_queries(k, P) = (k+1)/P`, `fit_eps(k, P, n, M, G0, G_it, P_err=None) -> (eps, eps_err)` y `p_ideal_qutip(n, marked, k)`.
+`grover_theta`, `p_ideal(n, M, k)`, `k_ideal(n, M)` (robusta: compara floor y ceil), `fidelity_model(k, eps, G0, G_it)`, `p_noisy_model(k, n, M, eps, G0, G_it)` (**`k` va primero**), `k_star_model(n, M, eps, G0, G_it, k_max=None) -> (k*, P_max)`, `expected_queries(k, P) = (k+1)/P`, `fit_eps(k, P, n, M, G0, G_it) -> (eps, eps_err)` (`curve_fit`, `bounds=(0, 1)`) y `p_ideal_qutip(n, marked, k)`.
 
 - **Fondo del modelo:** $(1-F)\,M/N$.
 - Se quitaron `expected_cost` y `k_cost_opt`: el criterio de coste es $Q(k)$ (L2.4).
@@ -250,8 +252,8 @@ Notas:
 | Función | Contrato |
 |---|---|
 | `TOPOLOGIES` | `all2all`, `line`, `grid`, `heavyhex` (d impar mínimo) y `fake_backend` (la `Target`). |
-| `get_fake_backend(name=None)` | Instancia (cacheada) de `fake_provider.<FAKE_BACKEND_NAME>`. |
-| `compile_circuit(qc, topology, opt_level, seed, initial_layout=None) -> (qc_t, metrics)` | `generate_preset_pass_manager`. Las métricas son `cx`, `depth`, `depth_2q`, `n_physical`, `compile_time` y `swaps` (NaN; los SWAPs se calculan en E2 comparando con `all2all`). |
+| `BASIS_GATES`, `FAKE_BACKEND` | `["cz", "rz", "sx", "x"]` y la instancia global `fake_provider.<FAKE_BACKEND_NAME>()`. |
+| `compile_circuit(qc, topology, opt_level=1, seed=SEED, initial_layout=None) -> (qc_t, metrics)` | `generate_preset_pass_manager`. Las métricas son `cx`, `depth`, `depth_2q`, `n_physical` y `compile_time`; los SWAPs se calculan en E2 comparando con `all2all`. |
 | `circuit_metrics(qc)`, `is_2q_gate(instr)`, `active_qubits(qc)` | Las puertas de 2 qubits excluyen `barrier`, `delay`, `measure` y `reset`. |
 | `data_qubits_physical(qc)` | Qubit físico de cada qubit de datos **al final** del circuito (`layout.final_index_layout()[:n]`). |
 
@@ -259,34 +261,34 @@ Notas:
 
 ### L4: ruido (celda 13)
 
-`make_noise(kind, **params)` con `NOISE_MODELS = ["ideal", "depol", "depol_readout", "calibrated"]`:
+`make_noise(kind, eps=0.0, thermal=True)` con `NOISE_MODELS = ["ideal", "depol", "calibrated"]`:
 
 | `kind` | Qué devuelve |
 |---|---|
 | `"ideal"` | `None` |
-| `"depol"` | ε en las puertas de 2 qubits y ε/10 en `sx`, `x`… (`rz` es virtual y no tiene error) |
-| `"depol_readout"` | Lo anterior más un `ReadoutError` simétrico `p_readout` |
-| `"calibrated"` (`thermal=True\|False`) | Un **`DeviceNoise`**, no un `NoiseModel` |
+| `"depol"` | `NoiseModel`: ε en las puertas de 2 qubits y ε/10 en `sx`, `x` (`rz` es virtual y no tiene error) |
+| `"calibrated"` | El diccionario `{"thermal": thermal}`; el `NoiseModel` real se construye después para los qubits usados |
 
-`DeviceNoise.for_qubits(physical)` construye el `NoiseModel` **solo de esos qubits físicos**, con los mismos errores que `NoiseModel.from_backend`:
+`calibrated_noise(physical, thermal)` construye el `NoiseModel` **solo de esos qubits físicos**, con los mismos errores que `NoiseModel.from_backend` (precalculados en `DEVICE_GATE_ERRORS` y `DEVICE_READOUT`):
 - errores de puerta y de lectura;
 - relajación T1/T2 en los `delay`, mediante un `RelaxationNoisePass`.
 
-Cada modelo lleva `nm.qcp_readout`, con las matrices 2×2 de lectura que usa `run_exact`.
+`readout_matrix(q)` da la matriz 2×2 de lectura del qubit físico `q` (la usa `run_exact`).
 
 ### L5: ejecución (celda 15)
 
 | Función | Contrato |
 |---|---|
 | `compact_circuit(qc) -> (qc_small, kept_physical)` | Quita los qubits inactivos. **Imprescindible**: la matriz densidad de 156 qubits no cabe en memoria. |
-| `compact_noise(noise, keep)` | El modelo de ruido correspondiente a los qubits que se conservan. |
+| `noise_for(noise, keep)` | Si `noise` es el diccionario `calibrated`, construye `calibrated_noise(keep, ...)`; si no, lo devuelve tal cual. |
 | `readout_matrix_total(A_list)` | $A_\text{tot}=A_{n-1}\otimes\cdots\otimes A_0$. |
-| `run_exact(qc, noise=None, readout=True)` | Probabilidades exactas de los qubits de datos: `Statevector` sin ruido, matriz densidad con ruido. La lectura **se aplica analíticamente** ($p\to A_\text{tot}p$), así que `P_exact` y `P_shots` describen el mismo experimento. |
+| `run_exact(qc, noise=None)` | Probabilidades exactas de los qubits de datos: `Statevector` sin ruido, matriz densidad con ruido. Con `calibrated`, la lectura **se aplica analíticamente** ($p\to A_\text{tot}p$), así que `P_exact` y `P_shots` describen el mismo experimento. |
 | `run_sampler(qc, noise, shots, seed)` | *Counts* de un circuito ya medido. |
-| `schedule_circuit(qc, backend)` | `ALAPScheduleAnalysis` + `PadDelay`, para que los qubits en espera sufran T1/T2. |
-| `get_service()`, `ensure_isa(qc, backend)`, `run_hardware(circuits, backend_name, shots, options={'dd','twirling'})`, `snapshot_calibration(backend, qubits)` | Hardware: `Batch` + `SamplerV2`. Con `options['dd']` se usa XY4. `ensure_isa` recompila sobre los mismos qubits si la `Target` real ya no acepta el circuito. |
+| `schedule_circuit(qc)` | `ALAPScheduleAnalysis` + `PadDelay` con la `target` de `FAKE_BACKEND`, para que los qubits en espera sufran T1/T2. |
+| `keep_info(new, old)` | Copia `metadata` y `layout` del circuito original. |
+| `run_hardware(circuits, dd=False)`, `snapshot_calibration(backend, qubits)` | Hardware: `QiskitRuntimeService().backend(TARGET_BACKEND)`, `Batch` + `SamplerV2`, `SHOTS_HW`. Con `dd=True` se usa XY4. Hace `assert RUN_HARDWARE`. `quantum_seconds = job.usage()`. |
 
-Ojo: `PassManager.run` pierde el `layout` de un circuito ya compilado. Por eso `schedule_circuit`, `apply_dd` y `to_native` lo copian a mano (`out._layout = qc.layout`).
+Ojo: `PassManager.run` pierde el `layout` de un circuito ya compilado. Por eso `schedule_circuit`, `apply_dd` y `fold_gates` usan `keep_info`.
 
 ### L6: mitigación (celda 17)
 
@@ -294,16 +296,16 @@ Ojo: `PassManager.run` pierde el `layout` de un circuito ya compilado. Por eso `
 
 | Función | Contrato |
 |---|---|
-| `apply_dd(qc, backend, sequence="XX")` | Planifica e inserta DD solo en los qubits activos. **XY4 no se puede usar en simulación**: `PadDynamicalDecoupling` la rechaza en Heron porque la Y no es nativa (comprobado). |
-| `apply_twirling(qc, n, seed, backend)` | `pauli_twirl_2q_gates(target=...)`; solo se usa en hardware. |
-| `to_native(qc, backend)` | `BasisTranslator`, sin reoptimizar. |
-| `fold_gates(qc, scale, backend=None)` | $U(U^\dagger U)^m$ con barreras. Con `backend`, el resultado queda en la base nativa (sin `sxdg`). |
-| `readout_cal_circuits(n_total, qubits)`, `readout_matrices_from_counts(c0, c1, n)`, `readout_calibration(noise, qubits, shots, seed)`, `mitigate_readout(counts, cal)` | Calibración de lectura **sobre los mismos qubits físicos**. |
+| `apply_dd(qc)` | Planifica e inserta un eco X–X solo en los qubits activos. **XY4 no se puede usar en simulación**: `PadDynamicalDecoupling` la rechaza en Heron porque la Y no es nativa (comprobado). |
+| `fold_gates(qc, scale)` | $U(U^\dagger U)^m$ con barreras y un `BasisTranslator` sin reoptimizar, así que el resultado queda en la base nativa (sin `sxdg`). |
+| `readout_cal_circuits(qubits)`, `readout_matrices_from_counts(c0, c1, n)`, `readout_calibration(noise, qubits, shots, seed)`, `mitigate_readout(counts, cal)` | Calibración de lectura **sobre los mismos qubits físicos** (circuitos de `FAKE_BACKEND.num_qubits` qubits). |
+
+El *twirling* (L6.2) se explica pero **no se usa** (decisión del 16 dic.: presupuesto de QPU y comparabilidad con la simulación).
 | `zne_extrapolate(scales, values, method="exponential"\|"linear", floor)` | El ajuste exponencial es el principal; el lineal se guarda en la columna `P_lin`. |
 
 ### L7: métricas (celda 19)
 
-`success_prob`, `binom_err`, `k_opt_from_curve(df, col="P")`, `sso`, `tvd` y `marked_is_mode(probs, marked, shots)`. Se quitaron `hellinger` y `utility_margin`.
+`normalise`, `success_prob`, `binom_err`, `k_opt_from_curve(df, col="P")`, `as_vectors`, `sso`, `tvd` y `marked_is_mode(probs, marked, shots)`. Se quitaron `hellinger` y `utility_margin`.
 
 ### L8: infraestructura (celda 21)
 
@@ -319,7 +321,7 @@ Se quitaron `Spec`, `spec_hash`, `cached`, `expand_grid` y `sweep`, para mantene
 
 Todas pasan (unos 10 s):
 
-1. `noancilla` y `linear` son equivalentes a la MCZ ideal (`Operator.equiv`) para n = 2–5. `vchain` se comprueba en el subespacio con las ancillas en $|0\rangle$ (`check_mcz_on_clean_ancillas`).
+1. `noancilla` y `linear` son equivalentes a la MCZ ideal (`Operator.equiv`) para n = 2–5. `vchain` se comprueba en el subespacio con las ancillas en $|0\rangle$ (con `Statevector`, dentro de la celda).
 2. La simulación ideal reproduce $\sin^2((2k+1)\theta)$ hasta $10^{-9}$ (n = 2–5, M = 1–2, con las tres MCZ) y coincide con QuTiP.
 3. Compilar sobre `line` conserva el operador.
 4. Límites del modelo: `eps=0` da la P ideal y `eps` grande da $M/N$.
@@ -347,14 +349,14 @@ Parte III ◄── summary_table(), plot_main_figure(MAIN_N)
 | **E3** | `E3_N = [3,4,5]`, M = 1, ε ∈ {1e-4 … 1e-2}, k = 0..2·k_ideal, exacto | `analyse_E3` | `E3_depolarising` | `E3_curves`, `E3_shift` |
 | **E4** | n = 2–5, 3 estados marcados, k = 0..k_ideal+1, `E4_OPT_LEVEL = 3`, T1/T2 off/on (con T1/T2 on se planifica el circuito) | `build_hw_circuits`, `analyse_E4` | `E4_calibrated` + `hw_circuits.qpy` | `E4_calibrated` |
 | **E5** | 5 mitigaciones, ZNE {1, 3, 5}, `E5_SEEDS = SEEDS[:3]`, todos los circuitos planificados | `analyse_E5` | `E5_mitigation` | `E5_mitigation` |
-| **E6** | `E6_STAGE = "pilot"` (n ∈ {2, 3}, k ∈ {0, k_ideal}, 1 estado) → `"main"` (n ∈ {3, 4, 5}, 4 valores de k, 2 estados) | `resolve_k`, `select_E6_circuits`, `run_E6_on_hardware`, `load_hardware_data`, `hardware_to_df` | `E6_hardware.csv` (solo de registro) | `E6_hardware` |
+| **E6** | `E6_STAGE = "pilot"` (n ∈ {2, 3}, k ∈ {0, k_ideal}, 1 estado; **hecho**) → `"main"` (n ∈ {3, 4, 5}, 4 valores de k, 2 estados; **pendiente**, ya seleccionado). `E6_SECONDS_PER_CIRCUIT = 1.5` (medido en el piloto) | `resolve_k`, `select_E6_circuits`, `run_E6_on_hardware`, `load_hardware_data`, `hardware_to_df` | `E6_hardware.csv` (solo de registro) | `E6_hardware` |
 | **E7** | dP, SSO, TVD, Δk* | `compare_sim_hw`, `dk_star_table` | — | `E7_comparison` |
 
 Notas:
 - **Detalles de E4:** para cada (n, estado marcado) se compila primero `k = k_ideal`, y su layout inicial se reutiliza para todos los k. Así todos los k y la calibración de lectura usan los mismos qubits físicos.
 - **E6 en hardware:** se envía un trabajo sin DD que incluye los circuitos de calibración de lectura y, si `HW_MITIGATIONS` lleva DD, otro trabajo con DD. `readout` y `dd+readout` se calculan después, a partir de los *counts* de calibración.
 - **`HARDWARE_DATA`:** el apéndice va **después** de E6. Por eso `load_hardware_data()` usa `HARDWARE_DATA` si ya existe y, si no, lee `results/hardware_raw_*.json`, que guarda cada envío. Hay que copiar esos registros al apéndice.
-- **`HW_MITIGATIONS = ["none", "dd+readout"]`** es provisional: hay que actualizarlo con los resultados de E5. DD solo se puede juzgar en hardware (§9.4).
+- **`HW_MITIGATIONS = ["none", "dd+readout"]`** (decidido el 16 dic.): la lectura es lo más rentable en E5, ZNE es demasiado caro e incierto, y DD solo se puede juzgar en hardware (§9.4). En el piloto, DD empeoró n = 3 (0,732 → 0,690); la ejecución principal lo vuelve a medir con n = 3–5.
 - **Con n = 2 y `optimization_level = 3`,** el transpilador resintetiza toda la unitaria de 2 qubits con ≤3 CZ, así que $G(k)$ no crece con k. `analyse_E4` no ajusta ε en ese caso, y en hardware n = 2 no mide el efecto de las iteraciones.
 
 ### Observaciones de la ejecución de prueba (`FAST_MODE`; no son resultados finales)
@@ -377,22 +379,22 @@ Ordenados por gravedad. **Estado (16 de diciembre):** cada punto indica si ya es
    - Un circuito compilado para `FakeFez` tiene **156 qubits**, y uno para `heavyhex` tiene 19 o más. Una matriz densidad de 156 qubits es imposible de simular. Hay que trabajar solo con los qubits **activos**: elimina los qubits sin operaciones (Aer tiene *truncation* activado por defecto ⚠️; compruébalo) o remapea el circuito a sus qubits activos.
    - Además, el routing puede usar qubits extra como intermediarios.
    - Para quedarse con los **qubits de datos** tras compilar hace falta la disposición final: `qc_compiled.layout.final_index_layout()` da el qubit físico de cada qubit virtual al final del circuito. Con medidas incluidas antes de compilar, los bits clásicos ya resuelven esto solos.
-   - ✅ **Resuelto y comprobado.** La *truncation* de Aer **no** basta: con `save_density_matrix()` sobre todo el registro, Aer pide memoria para 156 qubits y falla. La solución es `compact_circuit` + `DeviceNoise.for_qubits` (L4–L5); la comprobación 5 lo verifica.
+   - ✅ **Resuelto y comprobado.** La *truncation* de Aer **no** basta: con `save_density_matrix()` sobre todo el registro, Aer pide memoria para 156 qubits y falla. La solución es `compact_circuit` + `calibrated_noise` (L4–L5); la comprobación 5 lo verifica.
 2. **El error de lectura no aparece en las probabilidades exactas.** En Aer, el `ReadoutError` actúa sobre las instrucciones `measure`. Las probabilidades guardadas del estado (`save_probabilities`, matriz densidad) **no lo incluyen**.
-   - Consecuencia: con `depol_readout` y `calibrated`, `P_exact ≠ P_shots` de forma sistemática.
+   - Consecuencia: con `calibrated`, `P_exact ≠ P_shots` de forma sistemática si no se corrige.
    - Solución: o se aplican las matrices de lectura analíticamente sobre las probabilidades exactas ($p\to A_\text{tot}p$), o se documenta que `P_exact` excluye la lectura. Decidid una opción y aplicadla de forma coherente.
-   - ✅ **Resuelto.** `run_exact` aplica la lectura analíticamente (`readout=True` por defecto).
+   - ✅ **Resuelto.** `run_exact` aplica la lectura analíticamente con `calibrated`.
 3. **El ruido en reposo (T1/T2 de los qubits que esperan) solo se simula si el circuito está planificado.** ⚠️ `NoiseModel.from_backend(..., thermal_relaxation=True)` aplica relajación en las puertas y, según tengo entendido, en las instrucciones `delay` mediante un pase interno. Un circuito sin planificar no tiene `delay`, así que **no sufre decoherencia en reposo**.
    - Si en E4 queréis medir «cuánto pesa T1/T2», planificad los circuitos (`ALAPScheduleAnalysis` + `PadDelay` con la `target` del backend) antes de simular.
    - En E5, comparad DD frente a «sin DD» con ambos circuitos planificados, para que la comparación sea justa.
    - ✅ **Resuelto.** `schedule_circuit` se usa en E4 (con T1/T2 on) y en todos los circuitos de E5. Para n = 3, la planificación baja P de 0,826 a 0,794.
 4. **DD en simulación casi seguro que no ayuda** (confirmado en la prueba: ΔP ≈ +0,001). El modelo de Aer es markoviano (T1/T2 como canales independientes del tiempo): un eco no puede revertir ese desfase. DD funciona contra ruido de baja frecuencia y contra el *crosstalk* ZZ, y **ninguno de los dos está en el simulador**. Lo esperable en E5 es ΔP ≈ 0, o una ligera pérdida por los errores de las propias puertas X/Y. **Es un resultado físico, no un error de código**, y hay que discutirlo así: el efecto de DD solo puede verse en hardware (E6). L6.1 ya anticipa que se comprobará en E5.
-5. **DD con XY4 en una `target` Heron.** `Y` no es nativa (`cz, rz, sx, x`). ✅ **Comprobado:** `PadDynamicalDecoupling` lanza el error *«y in dd_sequence is not supported in the target»*. En simulación se usa `[XGate(), XGate()]` (`apply_dd(..., sequence="XX")`). En hardware, el Sampler se encarga solo (`sequence_type="XY4"`).
+5. **DD con XY4 en una `target` Heron.** `Y` no es nativa (`cz, rz, sx, x`). ✅ **Comprobado:** `PadDynamicalDecoupling` lanza el error *«y in dd_sequence is not supported in the target»*. En simulación se usa `[XGate(), XGate()]` (`apply_dd(qc)`). En hardware, el Sampler se encarga solo (`sequence_type="XY4"`).
 6. **ZNE: `inverse()` genera `sxdg`, que no es nativa.** Al plegar un circuito compilado, $U^\dagger$ contiene `sxdg` y `rz(-θ)`.
    - En **hardware**, el circuito se rechaza porque no es ISA.
    - En **simulación**, el `NoiseModel` de `FakeFez` no define ruido para `sxdg`: esas puertas serían ideales y **el ruido no se multiplicaría por 3 o 5**, de modo que la extrapolación quedaría sesgada.
    - Solución: después de plegar, traducid solo la base (un `BasisTranslator` o `sxdg = RZ(π)·SX·RZ(π)` salvo fase global) **sin reoptimizar** y manteniendo las barreras. Las medidas finales hay que quitarlas antes de plegar y volver a añadirlas después.
-   - ✅ **Resuelto:** `fold_gates(..., backend)` + `to_native`. Con escala ×3/×5 se multiplican por 3 y por 5 las CZ y no queda ningún `sxdg`.
+   - ✅ **Resuelto:** `fold_gates` aplica un `BasisTranslator` tras plegar. Con escala ×3/×5 se multiplican por 3 y por 5 las CZ y no queda ningún `sxdg`.
 7. **La calibración de lectura tiene que usar los mismos qubits físicos** que el circuito medido. Con `FakeFez`, el error de lectura cambia de un qubit a otro. Si los circuitos de calibración (todo 0 y todo 1) se compilan con otra disposición, la corrección es incorrecta. Fijad `initial_layout` a la disposición final de los qubits de datos. ✅ **Resuelto:** `readout_calibration` y `readout_cal_circuits` usan `data_qubits_physical(qc)`; en E4 se reutiliza el layout de k_ideal para todos los k.
 8. **Comparar el ε ajustado con el de entrada o con el de IBM.**
    - `depolarizing_error(p, 2)` de Aer reemplaza el estado de **2 qubits** por $I/4$, no el registro entero por $I/N$ como supone el modelo L2. Además, con probabilidad $1/16$ el «fallo» deja el estado igual. Por tanto, en E3 el ε ajustado no coincidirá exactamente con el de entrada. Esperad una desviación de orden 10–30 % y discutidla: es una limitación del modelo global. El ε ajustado también absorbe el ruido de 1 qubit (ε/10).
@@ -407,7 +409,6 @@ Ordenados por gravedad. **Estado (16 de diciembre):** cada punto indica si ya es
 13. **Tiempo de E2.** Son 4050 transpilaciones, algunas con `optimization_level=3` y n = 8. Puede tardar decenas de minutos. Por eso existe la caché; con `FAST_MODE` (810 compilaciones) tarda unos 17 s.
 14. **Cuota de QPU.**
     - Antes de enviar, contad circuitos × *shots*. El piloto sirve también para **medir el tiempo real de QPU por circuito** (consultad el uso del trabajo en el objeto `job`), y con ese dato decidir el tamaño de la ejecución principal.
-    - El *twirling* multiplica las aleatorizaciones.
     - Los circuitos de calibración de lectura van en el mismo `Batch`.
     - No se reenvía nada que ya esté en `HARDWARE_DATA`.
 15. **Registro obligatorio de cada ejecución de hardware**, en `HARDWARE_DATA` del apéndice: backend, fecha, job IDs, disposición física, *shots*, *counts* (solo de los qubits de datos, en orden de Qiskit) y calibración (T1, T2, error de 2 qubits y error de lectura de esos qubits). El token nunca se guarda ahí.
@@ -416,21 +417,12 @@ Ordenados por gravedad. **Estado (16 de diciembre):** cada punto indica si ya es
 
 ## 10. Próximos pasos (el código ya está implementado)
 
-1. Ejecución completa con `SKELETON = False` y `FAST_MODE = False`. Las CSV quedan en `results/`.
-2. Hardware, ejecutado por los autores:
-   1. Guardar la cuenta con `save_account`.
-   2. Confirmar que `ibm_fez` está disponible.
-   3. Lanzar `E6_STAGE = "pilot"` con `RUN_HARDWARE = True`.
-   4. Ajustar `E6_SECONDS_PER_CIRCUIT` con el tiempo real del piloto.
-   5. Lanzar `E6_STAGE = "main"`.
-   6. Copiar los registros de `results/hardware_raw_*.json` a `HARDWARE_DATA`.
-3. Actualizar `HW_MITIGATIONS` con lo aprendido en E5 (antes de la ejecución principal).
-4. Redacción:
-   - las interpretaciones (`TODO`), con números reales;
-   - la discusión;
-   - las conclusiones (una línea por hipótesis, con su número clave);
-   - el abstract (~150 palabras);
-   - la sección «Use of AI».
+Hecho: ejecución completa, cuenta guardada, piloto en `ibm_fez` (20 s de QPU; después quedaban unos 580 s del periodo de 28 días), `E6_SECONDS_PER_CIRCUIT`, `HW_MITIGATIONS` y toda la redacción salvo autores y fecha.
+
+1. Hardware principal, ejecutado por un autor con la cuenta guardada: `SKELETON = False`, `RUN_HARDWARE = True` (`E6_STAGE = "main"` ya está), *Run All*; unos 50 circuitos ≈ 75 s de QPU. Después, volver a `RUN_HARDWARE = False`.
+2. Copiar los registros nuevos de `results/hardware_raw_*.json` a `HARDWARE_DATA` y subir el JSON al repositorio.
+3. Actualizar con los números principales: interpretaciones E6 y E7, discusión (respuesta sobre hardware), conclusión de H4 y última frase del abstract.
+4. Autores y fecha (celda 0).
 
 Después de cada cambio, el notebook debe seguir ejecutándose de arriba abajo con `SKELETON = True`.
 
@@ -509,6 +501,7 @@ Del repositorio se mantienen, porque la versión de Adrián no decía nada en co
    - se quitaron `approx`, `expected_cost`, `k_cost_opt`, `hellinger`, `utility_margin`, `best_layout_from_calibration` y la mitigación `"all"`;
    - las versiones de los paquetes se imprimen en la celda de imports.
 2. Dispositivo objetivo: `ibm_fez` (en el Open Plan desde octubre de 2025). Alternativas: `ibm_kingston` y `ibm_marrakesh`.
+3. Segunda simplificación, tras el piloto: el código debe parecer escrito por los autores y no cubrir todos los casos posibles. Se quitaron los `try/except` de imports, el registro `MCZ`, `DeviceNoise`, el *twirling*, `get_service`, `ensure_isa`, `to_native` y las referencias a este archivo (§) dentro del código. `FAKE_BACKEND` pasa a ser una variable global.
 
 ## Sincronización de la memoria
 
