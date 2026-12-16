@@ -20,14 +20,15 @@
   - El notebook se ejecuta de arriba abajo sin errores con `SKELETON = True` y con `SKELETON = False` (probado en `FAST_MODE`).
   - Las 5 comprobaciones previas pasan.
   - Ejecución completa hecha (`FAST_MODE = False`, unos 16 min); las CSV están en `results/` y las figuras en `figures/`.
-  - **Piloto en `ibm_fez` hecho** (16 dic., 16 circuitos, 20 s de QPU): sus 8 registros están en `HARDWARE_DATA` (apéndice) y en `results/hardware_raw_20261216_1120.json`.
+  - **Hardware hecho en `ibm_fez`** (16 dic.): piloto (16 circuitos, 20 s) y ejecución principal (62 circuitos, 71 s). Los 52 registros están en `HARDWARE_DATA` (apéndice) y en `results/hardware_raw_20261216_1120.json` y `..._1145.json`. Quedan 509 s de QPU en el periodo.
+  - **Resultado clave:** en hardware $k^\ast=2$ (no 3) para n = 4 y $k^\ast\le3$ (no 4) para n = 5, igual que la predicción de E4; $Q=(k+1)/P$ baja un 33 % y un 39 %. La corrección de lectura ayuda (+0,01–0,05); DD empeora P en todos los n ≥ 3.
   - El código se **simplificó** el 16 dic. (sin `MCZ` dict, sin `DeviceNoise`, sin *twirling*, sin `get_service`/`ensure_isa`): §6 describe la versión actual.
-  - Redactados con números reales: abstract, interpretaciones E1–E5, E6/E7 (solo piloto), discusión, conclusiones y «Use of AI».
+  - Redactados con números reales: abstract, interpretaciones E1–E7, discusión, conclusiones y «Use of AI».
   - Siguen en `TODO`: autores y fecha.
 - **Lo que hay que hacer.**
-  1. Hardware: ejecución principal (`E6_STAGE = "main"`, ya puesto), que lancen los autores.
-  2. Actualizar E6, E7, discusión, conclusiones y abstract con los resultados principales.
-  3. Póster.
+  1. Autores y fecha (celda 0); revisar los textos.
+  2. Póster (figura `figures/main_figure_poster.pdf`).
+  3. No hace falta más hardware.
 - **Fechas y peso en la nota.**
   - Informe: entrega el **8 de enero**. Defensa: **11 de enero**.
   - Notebook: 45 % de la nota.
@@ -419,10 +420,10 @@ Ordenados por gravedad. **Estado (16 de diciembre):** cada punto indica si ya es
 
 Hecho: ejecución completa, cuenta guardada, piloto en `ibm_fez` (20 s de QPU; después quedaban unos 580 s del periodo de 28 días), `E6_SECONDS_PER_CIRCUIT`, `HW_MITIGATIONS` y toda la redacción salvo autores y fecha.
 
-1. Hardware principal, ejecutado por un autor con la cuenta guardada: `SKELETON = False`, `RUN_HARDWARE = True` (`E6_STAGE = "main"` ya está), *Run All*; unos 50 circuitos ≈ 75 s de QPU. Después, volver a `RUN_HARDWARE = False`.
-2. Copiar los registros nuevos de `results/hardware_raw_*.json` a `HARDWARE_DATA` y subir el JSON al repositorio.
-3. Actualizar con los números principales: interpretaciones E6 y E7, discusión (respuesta sobre hardware), conclusión de H4 y última frase del abstract.
-4. Autores y fecha (celda 0).
+Hecho también: ejecución principal en hardware (62 circuitos, 71 s de QPU), registros en `HARDWARE_DATA` y en `results/`, textos de E6, E7, discusión, conclusiones y abstract.
+
+1. Autores y fecha (celda 0).
+2. Póster.
 
 Después de cada cambio, el notebook debe seguir ejecutándose de arriba abajo con `SKELETON = True`.
 
