@@ -60,9 +60,10 @@ Recommended: `SKELETON = False`, `FAST_MODE = True` to develop; then `FAST_MODE 
    ```
 3. Target device: `ibm_fez` (simulated by `FakeFez`). If it is not available, change
    `TARGET_BACKEND` and `FAKE_BACKEND_NAME` together (e.g. `ibm_kingston` / `FakeKingston`).
-4. Run E6 with `RUN_HARDWARE = True`: first `E6_STAGE = "pilot"`, then `"main"`.
-   Budget: about 10 min of QPU time per 28 days. Records are saved in
-   `results/hardware_raw_*.json`; copy them into `HARDWARE_DATA` (appendix).
+4. Run E6 with `RUN_HARDWARE = True`: first `E6_STAGE = "pilot"` (done on 16 Dec 2026),
+   then `"main"`. Budget: about 10 min of QPU time per 28 days. Records are saved in
+   `results/hardware_raw_*.json`; copy them into `HARDWARE_DATA` (appendix) and commit the
+   JSON file. Only one author runs the hardware cells; the others read the stored results.
 
 ## Working in parallel
 
