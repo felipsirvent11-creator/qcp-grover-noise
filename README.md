@@ -42,12 +42,10 @@ Settings are in the second code cell (Part 0):
 
 | Flag | Default | Meaning |
 |---|---|---|
-| `SKELETON` | `True` | only define functions; set to `False` to run checks and experiments |
-| `FAST_MODE` | `False` | small sizes for debugging (a full run takes much longer, mainly E2 and E5) |
 | `USE_CACHE` | `True` | load `results/<experiment>.csv` if it exists. **Delete the CSV after changing an experiment** |
 | `RUN_HARDWARE` | `False` | send jobs to IBM; only the authors switch it on |
 
-Recommended: `SKELETON = False`, `FAST_MODE = True` to develop; then `FAST_MODE = False` for the final run.
+Run all cells from top to bottom. With the tables already in `results/` this takes a few minutes; with `USE_CACHE = False` (or an empty `results/`) everything is recomputed, which takes about 20 minutes, mainly E2 and E5.
 
 ## Real hardware (IBM Quantum Open Plan, free)
 
