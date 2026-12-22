@@ -19,9 +19,6 @@ qiskit-ibm.json
 Thumbs.db
 desktop.ini
 
-# Claude Code local settings
-.claude/settings.local.json
-
 # Generated outputs: uncomment if you prefer not to share them
 # results/
 # figures/

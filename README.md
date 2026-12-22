@@ -13,7 +13,6 @@ to real IBM hardware.
 | Path | Content |
 |---|---|
 | `QCP_project.ipynb` | The deliverable: all the code (Part I, L1–L8), experiments E1–E7, synthesis, references |
-| `CLAUDE.md` | Detailed guide: function contracts, pitfalls, implementation order |
 | `tools/` | Git helper scripts |
 | `results/` | Generated CSVs, `hw_circuits.qpy` (the circuits sent to hardware) and `hardware_raw_*.json` |
 | `figures/` | Generated PDFs |
