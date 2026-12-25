@@ -16,7 +16,7 @@ to real IBM hardware.
 | `tools/` | Git helper scripts |
 | `results/` | Generated CSVs, `hw_circuits.qpy` (the circuits sent to hardware) and `hardware_raw_*.json` |
 | `figures/` | Generated PDFs |
-| `poster/` | A3 poster for the defence (editable `.pptx`) |
+| `poster/` | A3 poster in LaTeX (`poster.tex` + `figures/`): upload the folder to Overleaf and compile with pdfLaTeX |
 
 All the code lives in the notebook: there are no separate `.py` modules.
 
