@@ -129,17 +129,17 @@ $P_{\max}$, and does the shift survive on real IBM hardware?\par}
 \begin{pblock}{Theory}
 Ideal success probability after $k$ iterations:
 \[
-  P(k)=\sin^2\!\big((2k+1)\theta\big),\qquad \sin\theta=\sqrt{M/N},\qquad
-  k_\mathrm{ideal}=\operatorname{round}\!\Big(\frac{\pi}{4\theta}-\frac{1}{2}\Big).
+  P(k)=\sin^2\!\big((2k+1)\theta\big);\qquad \sin\theta=\sqrt{M/N};\qquad
+  k_\mathrm{ideal}=\operatorname{round}\!\Big(\frac{\pi}{4\theta}-\frac{1}{2}\Big)
 \]
 Global depolarising model~[4]: each of the $G_0+k\,G_\mathrm{it}$ two-qubit gates (preparation
 plus $k$ iterations) fails with probability $\varepsilon$,
 \[
-  P_\mathrm{noisy}(k)=F\,P(k)+(1-F)\,\frac{M}{N},\qquad F=e^{-\varepsilon\,(G_0+k\,G_\mathrm{it})}.
+  P_\mathrm{noisy}(k)=F\,P(k)+(1-F)\,\frac{M}{N};\qquad F=e^{-\varepsilon\,(G_0+k\,G_\mathrm{it})}
 \]
 Maximising $P_\mathrm{noisy}$ moves the optimum down by
 \[
-  \frac{\Delta k}{k_\mathrm{ideal}}\approx\frac{2E}{\pi^2},\qquad E=\varepsilon\,G_\mathrm{it}\,k_\mathrm{ideal}.
+  \frac{\Delta k}{k_\mathrm{ideal}}\approx\frac{2E}{\pi^2};\qquad E=\varepsilon\,G_\mathrm{it}\,k_\mathrm{ideal}
 \]
 Since $k$ is an integer, $k^\ast$ drops when the continuous optimum crosses a half-integer.
 The fair cost of a search is the expected number of oracle queries until success,
