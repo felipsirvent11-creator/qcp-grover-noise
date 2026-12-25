@@ -13,7 +13,6 @@
 \usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage[most]{tcolorbox}
-\usepackage{qrcode}
 
 % ---------------------------------------------------------------- sizes
 \renewcommand\tiny{\fontsize{6}{7.5}\selectfont}
@@ -31,7 +30,6 @@
 
 \newlength{\colwidth}  \setlength{\colwidth}{13.2cm}
 \newlength{\colheight} \setlength{\colheight}{29.3cm}
-\newcommand{\repourl}{https://github.com/felipsirvent11-creator/qcp-grover-noise}
 
 % --------------------------------------------------------------- colours
 \definecolor{navy}{HTML}{0B3D6B}
@@ -67,9 +65,9 @@
     \begin{minipage}[c]{0.11\linewidth}
       \includegraphics[width=\linewidth]{figures/upv_logo_white.png}
     \end{minipage}\hfill
-    \begin{minipage}[c]{0.745\linewidth}
+    \begin{minipage}[c]{0.86\linewidth}
       \raggedright
-      {\fontsize{24}{29}\selectfont\bfseries\boldmath\color{white} How do qubit topology, multi-controlled-$Z$ decomposition
+      {\fontsize{26}{31}\selectfont\bfseries\boldmath\color{white} How do qubit topology, multi-controlled-$Z$ decomposition
         and error mitigation shift the optimal number of Grover iterations under noise?\par}
       \vspace{4mm}
       {\Large\color{pale} From noisy simulation to real IBM Quantum hardware\par}
@@ -81,12 +79,6 @@
         Master in Quantum Information and Photonics\par}
       \vspace{1mm}
       {\normalsize\color{pale} Quantum Computing and Programming (QC\&P) \quad·\quad 2026--27\par}
-    \end{minipage}\hfill
-    \begin{minipage}[c]{0.12\linewidth}
-      \centering
-      {\setlength{\fboxsep}{2.5mm}\colorbox{white}{\qrcode[height=2.6cm]{\repourl}}\par}
-      \vspace{1.5mm}
-      {\small\color{pale} Code and data\par}
     \end{minipage}
   \end{tcolorbox}}
 
@@ -119,6 +111,7 @@ On ibm\_fez this cut the expected number of oracle queries by 33\,\% ($n=4$) and
 % ============================================================ left column
 \begin{column}{\colwidth}
 \begin{minipage}[t][\colheight]{\linewidth}
+\vspace{0pt}% align columns at their top edge
 
 \begin{pblock}{Motivation and question}
 Grover's algorithm finds one of $M$ marked items among $N=2^n$ in about $(\pi/4)\sqrt{N/M}$
@@ -180,6 +173,7 @@ cancels the advantage.}
 % =========================================================== right column
 \begin{column}{\colwidth}
 \begin{minipage}[t][\colheight]{\linewidth}
+\vspace{0pt}% align columns at their top edge
 
 \begin{pblock}{Key result: stop one iteration earlier}
 \includegraphics[width=\linewidth]{figures/main_result.pdf}
