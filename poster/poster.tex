@@ -30,7 +30,7 @@
 \renewcommand\Huge{\fontsize{28}{34}\selectfont}
 
 \newlength{\colwidth}  \setlength{\colwidth}{13.2cm}
-\newlength{\colheight} \setlength{\colheight}{29.6cm}
+\newlength{\colheight} \setlength{\colheight}{29.3cm}
 \newcommand{\repourl}{https://github.com/felipsirvent11-creator/qcp-grover-noise}
 
 % --------------------------------------------------------------- colours
@@ -64,9 +64,12 @@
 \setbeamertemplate{headline}{%
   \begin{tcolorbox}[nobeforeafter, enhanced, width=\paperwidth, colback=navy, colframe=navy,
       boxrule=0pt, arc=0pt, left=1.2cm, right=1.2cm, top=0.9cm, bottom=0.8cm]
-    \begin{minipage}[c]{0.82\linewidth}
+    \begin{minipage}[c]{0.11\linewidth}
+      \includegraphics[width=\linewidth]{figures/upv_logo_white.png}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.745\linewidth}
       \raggedright
-      {\fontsize{26}{31}\selectfont\bfseries\boldmath\color{white} How do qubit topology, multi-controlled-$Z$ decomposition
+      {\fontsize{24}{29}\selectfont\bfseries\boldmath\color{white} How do qubit topology, multi-controlled-$Z$ decomposition
         and error mitigation shift the optimal number of Grover iterations under noise?\par}
       \vspace{4mm}
       {\Large\color{pale} From noisy simulation to real IBM Quantum hardware\par}
@@ -74,10 +77,12 @@
       {\large\bfseries\color{white} Adrián Pérez \quad·\quad Felip Sirvent \quad·\quad
         Lola Pernas \quad·\quad Pablo Izquierdo\par}
       \vspace{1.5mm}
-      {\normalsize\color{pale} Quantum Computing and Programming (QC\&P) \quad·\quad
-        Master in Quantum Information and Photonics \quad·\quad 2026--27\par}
+      {\normalsize\color{pale} Universitat Politècnica de València \quad·\quad
+        Master in Quantum Information and Photonics\par}
+      \vspace{1mm}
+      {\normalsize\color{pale} Quantum Computing and Programming (QC\&P) \quad·\quad 2026--27\par}
     \end{minipage}\hfill
-    \begin{minipage}[c]{0.14\linewidth}
+    \begin{minipage}[c]{0.12\linewidth}
       \centering
       {\setlength{\fboxsep}{2.5mm}\colorbox{white}{\qrcode[height=2.6cm]{\repourl}}\par}
       \vspace{1.5mm}
