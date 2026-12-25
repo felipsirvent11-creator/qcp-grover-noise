@@ -1,6 +1,6 @@
 # Grover under noise — QC&P final project
 
-Final project for *Quantum Computing and Programming* (Master in Quantum Information, 2026–27):
+Final project for *Quantum Computing and Programming* (Master in Quantum Information and Photonics, 2026–27):
 how topology, MCZ decomposition and error mitigation shift the optimal number of Grover
 iterations $k^\ast$ and the maximum success probability $P_\max$, from noiseless simulation
 to real IBM hardware.
@@ -16,6 +16,7 @@ to real IBM hardware.
 | `tools/` | Git helper scripts |
 | `results/` | Generated CSVs, `hw_circuits.qpy` (the circuits sent to hardware) and `hardware_raw_*.json` |
 | `figures/` | Generated PDFs |
+| `poster/` | A3 poster for the defence (editable `.pptx`) |
 
 All the code lives in the notebook: there are no separate `.py` modules.
 
