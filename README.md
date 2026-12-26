@@ -12,7 +12,7 @@ to real IBM hardware.
 
 | Path | Content |
 |---|---|
-| `QCP_project.ipynb` | The deliverable: all the code (Part I, L1–L8), experiments E1–E7, synthesis, references |
+| `QCP_project.ipynb` | The deliverable: theory and code (Part 1), experiments (Part 2), synthesis and references (Part 3) |
 | `tools/` | Git helper scripts |
 | `results/` | Generated CSVs, `hw_circuits.qpy` (the circuits sent to hardware) and `hardware_raw_*.json` |
 | `figures/` | Generated PDFs |
@@ -45,7 +45,7 @@ Settings are in the second code cell (Part 0):
 | `USE_CACHE` | `True` | load `results/<experiment>.csv` if it exists. **Delete the CSV after changing an experiment** |
 | `RUN_HARDWARE` | `False` | send jobs to IBM; only the authors switch it on |
 
-Run all cells from top to bottom. With the tables already in `results/` this takes a few minutes; with `USE_CACHE = False` (or an empty `results/`) everything is recomputed, which takes about 20 minutes, mainly E2 and E5.
+Run all cells from top to bottom. With the tables already in `results/` this takes a few minutes; with `USE_CACHE = False` (or an empty `results/`) everything is recomputed, which takes about 20 minutes, mainly Sections 2.2 and 2.5.
 
 ## Real hardware (IBM Quantum Open Plan, free)
 
@@ -58,15 +58,15 @@ Run all cells from top to bottom. With the tables already in `results/` this tak
    ```
 3. Target device: `ibm_fez` (simulated by `FakeFez`). If it is not available, change
    `TARGET_BACKEND` and `FAKE_BACKEND_NAME` together (e.g. `ibm_kingston` / `FakeKingston`).
-4. Run E6 with `RUN_HARDWARE = True`: first `E6_STAGE = "pilot"` (done on 16 Dec 2026),
+4. Run Section 2.6 with `RUN_HARDWARE = True`: first `E6_STAGE = "pilot"` (done on 16 Dec 2026),
    then `"main"`. Budget: about 10 min of QPU time per 28 days. Records are saved in
    `results/hardware_raw_*.json`; copy them into `HARDWARE_DATA` (appendix) and commit the
    JSON file. Only one author runs the hardware cells; the others read the stored results.
 
 ## Working in parallel
 
-- One notebook for four people merges badly: each author owns specific blocks (L1–L8,
-  E1–E7) and nobody edits someone else's cells without telling them.
+- One notebook for four people merges badly: each author owns specific sections (1.1–1.9,
+  2.1–2.7) and nobody edits someone else's cells without telling them.
 - One branch per task and a Pull Request to `main`; `nbdime` (`nbdime config-git --enable`)
   shows notebook diffs cell by cell.
 - Workflow: `git pull` → work → `git add` / `git commit` → `git pull` → `git push`.
