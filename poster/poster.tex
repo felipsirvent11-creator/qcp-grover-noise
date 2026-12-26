@@ -1,0 +1,244 @@
+% =====================================================================
+%  Grover under noise -- A3 poster (QC&P, 2026-27)
+%  Compile with pdfLaTeX (Overleaf default). Figures are in figures/.
+%  Layout settings: \colwidth and \colheight below. If a column runs into
+%  the footer, lower \colheight or shorten the text of that column.
+% =====================================================================
+\documentclass[final]{beamer}
+\usepackage[orientation=portrait,size=custom,width=29.7,height=42,scale=0.442]{beamerposter}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgheros}               % Helvetica-like sans serif
+\usefonttheme[onlymath]{serif}     % equations in Computer Modern
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage[most]{tcolorbox}
+
+% ---------------------------------------------------------------- sizes
+\renewcommand\tiny{\fontsize{6}{7.5}\selectfont}
+\renewcommand\scriptsize{\fontsize{7}{8.5}\selectfont}
+\renewcommand\footnotesize{\fontsize{8}{9.8}\selectfont}
+\renewcommand\small{\fontsize{9.5}{11.6}\selectfont}
+\renewcommand\normalsize{\fontsize{11}{13.6}\selectfont
+  \abovedisplayskip=5pt plus 2pt minus 2pt \belowdisplayskip=5pt plus 2pt minus 2pt
+  \abovedisplayshortskip=2pt plus 1pt \belowdisplayshortskip=4pt plus 2pt}
+\renewcommand\large{\fontsize{13}{16}\selectfont}
+\renewcommand\Large{\fontsize{16}{19.5}\selectfont}
+\renewcommand\LARGE{\fontsize{19}{23}\selectfont}
+\renewcommand\huge{\fontsize{24}{29}\selectfont}
+\renewcommand\Huge{\fontsize{28}{34}\selectfont}
+
+\newlength{\colwidth}  \setlength{\colwidth}{13.2cm}
+\newlength{\colheight} \setlength{\colheight}{29.3cm}
+
+% --------------------------------------------------------------- colours
+\definecolor{navy}{HTML}{0B3D6B}
+\definecolor{blockblue}{HTML}{0E4F8C}
+\definecolor{accent}{HTML}{B34700}
+\definecolor{cream}{HTML}{FFF4DC}
+\definecolor{pale}{HTML}{C9DCF0}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{captiongrey}{HTML}{444444}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=blockblue}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}{\textcolor{accent}{\bfseries\insertenumlabel.}}
+\setbeamersize{text margin left=1.2cm,text margin right=1.2cm}
+
+% ---------------------------------------------------------------- blocks
+\tcbset{poster/.style={enhanced, arc=0pt, boxrule=0pt, colback=white, coltext=ink,
+    left=1.5mm, right=1.5mm, top=2mm, bottom=1mm,
+    lefttitle=2.5mm, toptitle=1.2mm, bottomtitle=1.2mm,
+    fonttitle=\large\bfseries, coltitle=white, fontupper=\normalsize,
+    before skip=0pt, after skip=0pt}}
+\newtcolorbox{pblock}[1]{poster, colframe=blockblue, colbacktitle=blockblue, title={#1}}
+\newtcolorbox{ablock}[1]{poster, colframe=accent, colbacktitle=accent, colback=cream,
+    left=2.5mm, right=2.5mm, top=2.5mm, bottom=2.5mm, title={#1}}
+\newcommand{\figcaption}[1]{\par\smallskip{\small\color{captiongrey}#1\par}}
+
+% ------------------------------------------------------- header and footer
+\setbeamertemplate{headline}{%
+  \begin{tcolorbox}[nobeforeafter, enhanced, width=\paperwidth, colback=navy, colframe=navy,
+      boxrule=0pt, arc=0pt, left=1.2cm, right=1.2cm, top=0.9cm, bottom=0.8cm]
+    \begin{minipage}[c]{0.11\linewidth}
+      \includegraphics[width=\linewidth]{figures/upv_logo_white.png}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.86\linewidth}
+      \raggedright
+      {\fontsize{26}{31}\selectfont\bfseries\boldmath\color{white} How do qubit topology, multi-controlled-$Z$ decomposition
+        and error mitigation shift the optimal number of Grover iterations under noise?\par}
+      \vspace{4mm}
+      {\Large\color{pale} From noisy simulation to real IBM Quantum hardware\par}
+      \vspace{3mm}
+      {\large\bfseries\color{white} Adrián Pérez \quad·\quad Felip Sirvent \quad·\quad
+        Lola Pernas \quad·\quad Pablo Izquierdo\par}
+      \vspace{1.5mm}
+      {\normalsize\color{pale} Universitat Politècnica de València \quad·\quad
+        Master in Quantum Information and Photonics\par}
+      \vspace{1mm}
+      {\normalsize\color{pale} Quantum Computing and Programming (QC\&P) \quad·\quad 2026--27\par}
+    \end{minipage}
+  \end{tcolorbox}}
+
+\setbeamertemplate{footline}{%
+  \begin{tcolorbox}[nobeforeafter, width=\paperwidth, colback=navy, colframe=navy,
+      boxrule=0pt, arc=0pt, left=1.2cm, right=1.2cm, top=3mm, bottom=3mm, halign=center]
+    \small\color{white} Simulations: Qiskit 2.6.2, Qiskit Aer 0.18.4 \quad·\quad
+    Hardware: IBM Quantum Open Plan, ibm\_fez (Heron r2), 16 Dec 2026, 91 s of QPU time
+    \quad·\quad Notebook: QCP\_project.ipynb
+  \end{tcolorbox}}
+
+% ======================================================================
+\begin{document}
+\begin{frame}[t]
+\normalsize
+\vspace{5mm}
+
+% ------------------------------------------------------ take-home message
+\begin{tcolorbox}[enhanced, arc=0pt, boxrule=0pt, colback=cream, colframe=cream,
+    borderline west={1.5mm}{0pt}{accent}, left=5mm, right=4mm, top=2.5mm, bottom=2.5mm,
+    before skip=0pt, after skip=0pt, fontupper=\large, coltext=accent]
+\textbf{Take-home message:} under noise, run one Grover iteration fewer than the textbook value.
+On ibm\_fez this cut the expected number of oracle queries by 33\,\% ($n=4$) and 39\,\% ($n=5$).
+\end{tcolorbox}
+
+\vspace{5mm}
+
+\begin{columns}[t,onlytextwidth]
+
+% ============================================================ left column
+\begin{column}{\colwidth}
+\begin{minipage}[t][\colheight]{\linewidth}
+\vspace{0pt}% align columns at their top edge
+
+\begin{pblock}{Motivation and question}
+Grover's algorithm finds one of $M$ marked items among $N=2^n$ in about $(\pi/4)\sqrt{N/M}$
+oracle calls~[1]. On real devices every iteration adds errors: the success
+probability falls quickly with $n$~[2] and the best number of iterations, $k^\ast$, can be smaller
+than the ideal one, $k_\mathrm{ideal}$~[3].
+
+\medskip
+{\color{blockblue}\bfseries How do the qubit topology, the decomposition of the multi-controlled
+$Z$ gate (MCZ) and error mitigation move $k^\ast$ and the maximum success probability
+$P_{\max}$, and does the shift survive on real IBM hardware?\par}
+\end{pblock}
+
+\vfill
+\begin{pblock}{Theory}
+Ideal success probability after $k$ iterations:
+\[
+  P(k)=\sin^2\!\big((2k+1)\theta\big);\qquad \sin\theta=\sqrt{M/N};\qquad
+  k_\mathrm{ideal}=\operatorname{round}\!\Big(\frac{\pi}{4\theta}-\frac{1}{2}\Big)
+\]
+Global depolarising model~[4]: each of the $G_0+k\,G_\mathrm{it}$ two-qubit gates (preparation
+plus $k$ iterations) fails with probability $\varepsilon$,
+\[
+  P_\mathrm{noisy}(k)=F\,P(k)+(1-F)\,\frac{M}{N};\qquad F=e^{-\varepsilon\,(G_0+k\,G_\mathrm{it})}
+\]
+Maximising $P_\mathrm{noisy}$ moves the optimum down by
+\[
+  \frac{\Delta k}{k_\mathrm{ideal}}\approx\frac{2E}{\pi^2};\qquad E=\varepsilon\,G_\mathrm{it}\,k_\mathrm{ideal}
+\]
+Since $k$ is an integer, $k^\ast$ drops when the continuous optimum crosses a half-integer.
+The fair cost of a search is the expected number of oracle queries until success,
+$Q(k)=(k+1)/P(k)$; random guessing needs $N/M$.
+\end{pblock}
+
+\vfill
+\begin{pblock}{Method: a ladder of increasing realism}
+\begin{itemize}\setlength{\itemsep}{0.8mm}
+  \item \textbf{R0} ideal simulation, $n=2$--$6$ (exact and 4000 shots)
+  \item \textbf{Compilation:} 2 MCZ decompositions, 5 topologies, SABRE routing~[5]
+  \item \textbf{R1} depolarising noise, $\varepsilon=10^{-4}$ to $10^{-2}$ (density matrix)
+  \item \textbf{R2} calibrated noise of IBM Heron (FakeFez: $T_1$, $T_2$, gates, readout)
+  \item \textbf{R3} R2 + readout correction, DD, zero-noise extrapolation (ZNE)~[6]
+  \item \textbf{R4/R5} real ibm\_fez, same circuits, without / with mitigation
+\end{itemize}
+\end{pblock}
+
+\vfill
+\begin{pblock}{Ancillas beat connectivity limits}
+{\centering\includegraphics[width=0.9\linewidth]{figures/gates_per_iteration.pdf}\par}
+\figcaption{Two-qubit gates per iteration, $G_\mathrm{it}$ (optimisation level 3, mean $\pm$ std
+over 5 seeds). The V-chain MCZ with ancillas (solid) needs the fewest gates on every topology
+(66 vs 336 at $n=8$, all-to-all); sparse connectivity adds SWAPs (about $2\times$) but never
+cancels the advantage.}
+\end{pblock}
+
+\end{minipage}
+\end{column}
+
+% =========================================================== right column
+\begin{column}{\colwidth}
+\begin{minipage}[t][\colheight]{\linewidth}
+\vspace{0pt}% align columns at their top edge
+
+\begin{pblock}{Key result: stop one iteration earlier}
+\includegraphics[width=\linewidth]{figures/main_result.pdf}
+\figcaption{$n=4$, $M=1$. Black: ideal theory; blue: simulation with the calibrated FakeFez noise;
+diamonds: ibm\_fez, mean of two marked states (4000 shots each); grey: random guessing, $1/N$.
+The hardware peaks at the predicted $k^\ast=2$, not at $k_\mathrm{ideal}=3$. ZNE recovers
+$k_\mathrm{ideal}$, but only in simulation.}
+\end{pblock}
+
+\vfill
+\begin{pblock}{Hardware vs prediction (ibm\_fez)}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccccc@{}}
+  \toprule
+  $n$ & $k_\mathrm{ideal}$ & $k^\ast$ predicted & $k^\ast$ measured & $P(k^\ast)$
+      & $Q$: $k_\mathrm{ideal}\to k^\ast$ \\
+  \midrule
+  3 & 2 & 2 & 2 & 0.775 & 3.87 (same $k$) \\
+  4 & 3 & \textbf{2} & \textbf{2} & 0.565 & $7.92\to5.31$ (\textbf{$-$33\,\%}) \\
+  5 & 4 & \textbf{3} & $\boldsymbol{\le 3}$ & 0.208 & $31.6\to19.2$ (\textbf{$-$39\,\%}) \\
+  \bottomrule
+\end{tabular*}\par}
+\figcaption{No mitigation; $P$ is the mean over two marked states and $Q=(k+1)/P$. For $n=5$,
+$k=2$ was not measured. Classical search needs $(N+1)/2=4.5$, 8.5 and 16.5 queries.}
+\end{pblock}
+
+\vfill
+\begin{pblock}{Model and mitigation}
+\begin{itemize}\setlength{\itemsep}{0.8mm}
+  \item \textbf{Model:} with integer $k$ it predicts the simulated $k^\ast$ in 98.6\,\% of 145
+        noisy curves; the fitted $\varepsilon$ is 0.90--1.19 times the input value.
+  \item \textbf{Readout correction:} $+0.01$ to $+0.05$ in $P$, $k^\ast$ unchanged, as predicted.
+  \item \textbf{Dynamical decoupling (DD):} almost no effect in simulation; on hardware it lowered $P$ for every
+        $n\ge3$ ($n=4$, $k=2$: $0.565\to0.482$).
+  \item \textbf{ZNE:} brings $k^\ast$ back to $k_\mathrm{ideal}$ in simulation ($+0.14$ to
+        $+0.67$ in $P_{\max}$), but triples the circuits and depends on the fit model.
+\end{itemize}
+\end{pblock}
+
+\vfill
+\begin{ablock}{Take-aways}
+\begin{enumerate}\setlength{\itemsep}{1mm}
+  \item Noise lowers the optimal number of iterations, and a one-parameter model predicts by
+        how much.
+  \item Topology and MCZ decomposition act only through the two-qubit gates per iteration:
+        ancillas and dense connectivity minimise the shift.
+  \item On ibm\_fez, choosing $k^\ast=k_\mathrm{ideal}-1$ cut the oracle queries by about a
+        third; only readout correction was worth using.
+\end{enumerate}
+\end{ablock}
+
+\vfill
+{\footnotesize\color{captiongrey}
+\textbf{References.}
+[1] L.~K. Grover, Proc. 28th ACM STOC, 212 (1996).
+[2] M.~AbuGhanem, Sci. Rep. 15, 1281 (2025).
+[3] J.~Leng, F.~Yang, X.-B. Wang, Phys. Rev. Res. 7, L012017 (2025).
+[4] M.~Urbanek et al., Phys. Rev. Lett. 127, 270502 (2021).
+[5] G.~Li, Y.~Ding, Y.~Xie, Proc. ASPLOS, 1001 (2019).
+[6] Z.~Cai et al., Rev. Mod. Phys. 95, 045005 (2023).\par}
+
+\end{minipage}
+\end{column}
+
+\end{columns}
+\end{frame}
+\end{document}
