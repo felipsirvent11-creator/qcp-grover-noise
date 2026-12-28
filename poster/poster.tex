@@ -29,7 +29,7 @@
 \renewcommand\Huge{\fontsize{28}{34}\selectfont}
 
 \newlength{\colwidth}  \setlength{\colwidth}{13.2cm}
-\newlength{\colheight} \setlength{\colheight}{29.3cm}
+\newlength{\colheight} \setlength{\colheight}{22cm}
 
 % --------------------------------------------------------------- colours
 \definecolor{navy}{HTML}{0B3D6B}
@@ -176,7 +176,7 @@ cancels the advantage.}
 \vspace{0pt}% align columns at their top edge
 
 \begin{pblock}{Key result: stop one iteration earlier}
-\includegraphics[width=\linewidth]{figures/main_result.pdf}
+{\centering\includegraphics[width=0.85\linewidth]{figures/main_result.pdf}\par}
 \figcaption{$n=4$, $M=1$. Black: ideal theory; blue: simulation with the calibrated FakeFez noise;
 diamonds: ibm\_fez, mean of two marked states (4000 shots each); grey: random guessing, $1/N$.
 The hardware peaks at the predicted $k^\ast=2$, not at $k_\mathrm{ideal}=3$. ZNE recovers
